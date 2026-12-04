@@ -5,3 +5,6 @@
 ![img_2.png](img_2.png)
 ### Query
 ![img_3.png](img_3.png)
+
+## Inventory-Service
+![img_4.png](img_4.png)
