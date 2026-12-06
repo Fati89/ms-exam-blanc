@@ -1,4 +1,4 @@
-package benakka.orderservice.enums;
+package benakka.orderservice.command.enums;
 
 public enum OrderStatus {
     CREATED,

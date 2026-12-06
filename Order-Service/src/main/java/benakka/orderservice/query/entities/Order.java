@@ -1,6 +1,8 @@
 package benakka.orderservice.query.entities;
 
-import benakka.orderservice.enums.OrderStatus;
+import benakka.orderservice.command.enums.OrderStatus;
+import benakka.orderservice.model.Client;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -20,8 +22,10 @@ public class Order {
     private LocalDate deliveryDate;
     private String deliveryAddress;
     private OrderStatus status;
-    @OneToMany(    mappedBy = "order",
-            cascade = CascadeType.ALL,
-            orphanRemoval = true)
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
     private List<OrderLine> orderLines = new ArrayList<>();
+
+    @Transient
+    private Client client;
 }

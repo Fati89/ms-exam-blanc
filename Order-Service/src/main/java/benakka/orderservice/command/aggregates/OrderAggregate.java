@@ -2,7 +2,7 @@ package benakka.orderservice.command.aggregates;
 
 import benakka.orderservice.command.commands.AddOrderLineCommand;
 import benakka.orderservice.command.commands.CreateOrderCommand;
-import benakka.orderservice.enums.OrderStatus;
+import benakka.orderservice.command.enums.OrderStatus;
 import benakka.orderservice.events.OrderCreatedEvent;
 import benakka.orderservice.events.OrderLineAddedEvent;
 import lombok.extern.slf4j.Slf4j;

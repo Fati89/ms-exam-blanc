@@ -1,6 +1,6 @@
 package benakka.orderservice.events;
 
-import benakka.orderservice.enums.OrderStatus;
+import benakka.orderservice.command.enums.OrderStatus;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 

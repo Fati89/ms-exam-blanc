@@ -1,9 +1,7 @@
 package benakka.orderservice.query.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
+import benakka.orderservice.model.Product;
+import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
@@ -19,4 +17,7 @@ public class OrderLine {
     private double discount;
     @ManyToOne(fetch = FetchType.LAZY)
     private Order order;
+
+    @Transient
+    private Product product;
 }
