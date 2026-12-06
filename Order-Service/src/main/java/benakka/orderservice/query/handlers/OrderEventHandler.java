@@ -40,8 +40,7 @@ public class OrderEventHandler {
     public void on(OrderLineAddedEvent event) {
 
         log.info("============= Query Side OrderLineAddedEvent Received =============");
-
-        Order order = orderRepository.findById(event.getId())
+        Order order = orderRepository.findById(event.getOrderId())
                 .orElseThrow(() -> new RuntimeException("Order not found"));
 
         OrderLine orderLine = OrderLine.builder()

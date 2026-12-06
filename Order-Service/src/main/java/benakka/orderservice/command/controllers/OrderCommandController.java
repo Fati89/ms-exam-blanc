@@ -4,6 +4,7 @@ import benakka.orderservice.command.commands.AddOrderLineCommand;
 import benakka.orderservice.command.commands.CreateOrderCommand;
 import benakka.orderservice.command.dto.CreateOrderRequestDTO;
 import benakka.orderservice.command.dto.OrderLineDTO;
+import lombok.extern.slf4j.Slf4j;
 import org.axonframework.commandhandling.gateway.CommandGateway;
 import org.axonframework.eventsourcing.eventstore.EventStore;
 import org.springframework.web.bind.annotation.*;
@@ -14,6 +15,7 @@ import java.util.stream.Stream;
 
 @RestController
 @RequestMapping("/commands/orders")
+@Slf4j
 public class OrderCommandController {
 
     private CommandGateway commandGateway;

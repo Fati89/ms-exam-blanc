@@ -19,7 +19,6 @@ import java.util.List;
 @Aggregate
 @Slf4j
 public class OrderAggregate {
-
     @AggregateIdentifier
     private String id;
     private String customerId;
@@ -51,7 +50,6 @@ public class OrderAggregate {
     public void handle(AddOrderLineCommand command) {
 
         log.info("############## AddOrderLineCommand Received ##############");
-
         AggregateLifecycle.apply(new OrderLineAddedEvent(
                 command.getOrderId(),
                 command.getId(),
@@ -81,6 +79,7 @@ public class OrderAggregate {
         log.info("############## OrderLineAddedEvent Occured ##############");
 
         this.orderLines.add(new OrderLine(
+                event.getOrderId(),
                 event.getId(),
                 event.getProductId(),
                 event.getQuantity(),

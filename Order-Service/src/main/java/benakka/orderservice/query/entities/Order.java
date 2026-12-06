@@ -1,9 +1,7 @@
 package benakka.orderservice.query.entities;
 
 import benakka.orderservice.enums.OrderStatus;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDate;
@@ -13,6 +11,7 @@ import java.util.List;
 @Entity
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor
 @Builder
+@Table(name = "orders")
 public class Order {
     @Id
     private String id;
@@ -21,6 +20,8 @@ public class Order {
     private LocalDate deliveryDate;
     private String deliveryAddress;
     private OrderStatus status;
-    @OneToMany(mappedBy = "order")
+    @OneToMany(    mappedBy = "order",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true)
     private List<OrderLine> orderLines = new ArrayList<>();
 }
