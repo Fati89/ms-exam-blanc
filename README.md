@@ -1,6 +1,7 @@
 # ms-exam-blanc
 
 ## Customer-Service
+![img_10.png](img_10.png)
 ### Command
 ![img_2.png](img_2.png)
 ### Query
@@ -17,6 +18,9 @@
 
 ## Gateway-Service
 ![img_7.png](img_7.png)
+
+## Config-Service
+![img_11.png](img_11.png)
 
 ## OpenFeign
 ![img_8.png](img_8.png)
