@@ -1,1 +1,36 @@
-<p>orders works!</p>
+<div class="p-3">
+  @if (loadService.isLoading()){
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  }
+  @if (orders$|async; as state){
+    @if (state.status==RequestStatus.ERROR){
+      <div class="text-danger">
+        {{state.errorMessage}}
+      </div>
+    } @else if (state.status == RequestStatus.SUCCESS){
+      <table class="table">
+        <thead>
+        <tr>
+          <th>Order Date</th><th>Delivery Date</th><th>Delivery Address</th><th>Status</th><th>Name</th><th>Email</th><th>Tel</th>
+        </tr>
+        </thead>
+        <tbody>
+          @for (ord of state.orders;track ord){
+            <tr>
+              <td>{{ord.orderDate}}</td>
+              <td>{{ord.deliveryDate}}</td>
+              <td>{{ord.deliveryAddress}}</td>
+              <td>{{ord.status}}</td>
+              <td>{{ord.client?.name}}</td>
+              <td>{{ord.client?.email}}</td>
+              <td>{{ord.client?.tel}}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  }
+</div>
+

@@ -1,11 +1,18 @@
-export interface Order{
-  orderDate? :string,
-  deliveryDate? : number,
-  deliveryAddress?:string,
-  status? : string,
-  name?:string
-  email?:string
-  tel?:string
+export interface Client {
+  id?: string;
+  name?: string;
+  email?: string;
+  tel?: string;
+}
+
+export interface Order {
+  id?: string;
+  customerId?: string;
+  orderDate?: string;
+  deliveryDate?: string;
+  deliveryAddress?: string;
+  status?: string;
+  client?: Client;
 }
 
 export enum RequestStatus{
